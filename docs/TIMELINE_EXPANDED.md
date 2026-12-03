@@ -134,4 +134,8 @@ I reproduced what happened when a researcher submitted evidence and the reply wa
 
 I used fictional data and simulated sign-in to check repeated submissions and a competing review. The rapid repeat produced one shared change. The workspace rejected a stale competing submission and kept the reviewer's draft. I deferred a timed review reservation.
 
-I recorded the fix in development history. It has not been deployed.
+I recorded the fix in development history.
+
+## December 3 | I released the saved-draft recovery fix
+
+I released the saved-draft recovery fix to the live workspace. After release, I checked that the sign-in page loaded and signed-out requests to private workspace and draft routes were refused. I used fictional data to test submission recovery and competing edits before release. The live checks made no evidence submissions.
