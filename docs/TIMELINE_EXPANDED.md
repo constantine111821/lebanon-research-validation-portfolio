@@ -121,3 +121,17 @@ On November 16, I added **Export Periodical Data** so the lab could use the same
 On November 17, I gave both the **Simplified** and **Full Fact** reports a **Verified Only** option and a **Verified and Unverified** option. I grouped the export controls and kept the approved facility point workflow available. The verified ArcGIS event table uses the same snapshot and event IDs as Excel. It comes in a ZIP with the CSV and a matching `schema.ini` file so ArcGIS can read the field types even when a column is blank.
 
 To check that the files worked outside the workspace, we imported four synthetic ZIPs into ArcGIS Pro 3.7. The checks covered both report types, blank measures and documented zeros. Each import joined 18 event rows to Excel and created 15 WGS 84 points. Three rows per import retained blank coordinates. The schema preserved calendar text and numeric fields, including wholly blank numeric columns and documented zeros. All fields and cells matched the synthetic source data. [Try the local export walkthrough](LOCAL_REVIEW.md#download-a-periodical-report)
+
+## November 20 | I repaired workspace reads and made saved drafts easier to find
+
+When concurrent reads began timing out in the live workspace, I repaired how it loads. I reused the shared read projection to cut down on repeated work while keeping the access checks and each researcher's drafts private. I kept manual refresh available and made **Continue draft** visible on the incident page when a researcher had a saved draft of their own.
+
+I checked the repaired workspace read and reopened a saved draft in a bounded live check.
+
+## December 2 | I tested recovery after a lost submission reply
+
+I reproduced what happened when a researcher submitted evidence and the reply was lost. The workspace had already saved the submission once. After reloading, the draft tried to submit the evidence as a new operation and hit a conflict. I tested a fix that retries the original operation and keeps the remaining review and its rationale private.
+
+I used fictional data and simulated sign-in to check repeated submissions and a competing review. The rapid repeat produced one shared change. The workspace rejected a stale competing submission and kept the reviewer's draft. I deferred a timed review reservation.
+
+I recorded the fix in development history. It has not been deployed.
