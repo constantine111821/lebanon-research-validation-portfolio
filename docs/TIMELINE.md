@@ -17,5 +17,6 @@
 | <a name="timeline-2026-11-20"></a>November 20 | I repaired the live workspace after concurrent reads began timing out. I reused the shared read projection, kept access checks and private drafts in place, and kept manual refresh available. I made **Continue draft** visible for a researcher's saved incident draft. |
 | <a name="timeline-2026-12-02"></a>December 2 | I reproduced a lost reply after the workspace had saved an evidence submission once. Reloading tried to submit it as a new operation. I tested a fix that retries the original operation and keeps the remaining review and rationale private. I recorded the fix in development history. |
 | <a name="timeline-2026-12-03"></a>December 3 | I released the saved-draft recovery fix to the live workspace and checked that sign-in was available. I tested submission recovery and competing edits with fictional data. |
+| <a name="timeline-2026-12-04"></a>December 4 | I spread out automatic refreshes and removed repeated work from workspace page loads. I made it possible for waiting readers to share one snapshot rebuild after a failure. Eleven reads succeeded in a small live check. |
 
 [Project story](PROJECT_STORY.md) · [Security and verification](SECURITY.md)

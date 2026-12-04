@@ -139,3 +139,11 @@ I recorded the fix in development history.
 ## December 3 | I released the saved-draft recovery fix
 
 I released the saved-draft recovery fix to the live workspace. After release, I checked that the sign-in page loaded and signed-out requests to private workspace and draft routes were refused. I used fictional data to test submission recovery and competing edits before release. The live checks made no evidence submissions.
+
+## December 4 | I improved workspace loading and recovery after a save
+
+After slow loads and timeouts resurfaced, I spread out automatic refreshes, kept manual refresh available, and removed repeated work from the workspace and Corrections pages. I kept the access checks and private draft protections in place.
+
+When timeouts still occurred after a save, I sped up how the database checks which records have changed. If a snapshot rebuild fails, one waiting reader can rebuild the snapshot for the others. All seven waiting sessions received current data in a controlled test with fictional records.
+
+A small live check after rollout recorded eleven successful reads and included a save. Peak simultaneous use still needed a separate check.
